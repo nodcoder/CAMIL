@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Cảng tổng hợp 38,6 ha — Mô hình 3D</title>
-<meta name="claude:search" content="Interactive 3D model of a 38.6-hectare river port built from a master plan: 12 berths, 14 quay cranes, warehouses, container yards and moving trucks. Orbit the camera, switch between overview, berth and top-down views, and toggle night. Similar to a 3D digital twin of a container terminal.">
+<title>Cảng tổng hợp và Trung tâm Logistics CAMIL — Mô hình 3D</title>
+<meta name="claude:search" content="Interactive 3D model of a 38.6-hectare logistics port and dry-port complex built from survey coordinates: seven warehouses, RTG and reach-stacker container yards, office buildings, three gates with barriers, moving trucks and a four-phase construction timeline. Orbit the camera, jump to gates and yards, step through phases, toggle night.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#dfe7e6;--pn:#f6faf9ee;--fg:#14262d;--mut:#51666d;--ln:#b9c8c9;--ac:#0f766e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -10,28 +10,38 @@
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
 #app{position:relative;height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}
 .p{position:absolute;background:var(--pn);border:1px solid var(--ln);border-radius:10px;backdrop-filter:blur(10px)}
-header{left:12px;top:12px;padding:9px 14px}header b{font-size:16px;display:block}header span{color:var(--mut);font-size:12px}
-#info{right:12px;top:12px;width:300px;max-width:calc(100% - 24px);max-height:calc(100% - 90px);overflow:auto}
+header{left:12px;top:12px;padding:9px 14px;max-width:calc(100% - 100px)}header b{font-size:16px;display:block}header span{color:var(--mut);font-size:12px}
+#cmp{left:12px;top:70px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#c62828}#cmp i{display:block;font-style:normal;transition:none}
+#info{right:12px;top:12px;width:320px;max-width:calc(100% - 24px);max-height:calc(100% - 90px);overflow:auto}
 summary{padding:9px 14px;font-weight:600;cursor:pointer}dl{margin:0;padding:0 14px 6px}
 dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--ln)}dt{color:var(--mut)}dd{margin:0;text-align:right;font-weight:600}
-#info p{margin:0;padding:8px 14px 12px;color:var(--mut);font-size:12px}
+#info p{margin:0;padding:8px 14px 12px;color:var(--mut);font-size:12px}#pi{color:var(--fg)!important;font-weight:500}
 nav{left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:5px;max-width:calc(100% - 20px);overflow-x:auto}
-button{font:inherit;color:var(--fg);background:transparent;border:0;border-radius:7px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+nav hr{border:0;border-left:1px solid var(--ln);margin:2px 3px}
+button{font:inherit;color:var(--fg);background:transparent;border:0;border-radius:7px;padding:8px 11px;cursor:pointer;white-space:nowrap}
 button:hover{background:var(--ln)}button.on{background:var(--ac);color:#fff}button:focus-visible{outline:2px solid var(--ac)}
 #err{inset:50% auto auto 50%;transform:translate(-50%,-50%);padding:16px 20px;text-align:center}
 </style></head><body>
 <div id="app">
-<header class="p"><b>Cảng tổng hợp · Mô hình 3D</b><span>Dựng theo bản quy hoạch tổng mặt bằng</span></header>
-<details id="info" class="p" open><summary>Thông số cảng</summary><dl>
-<div><dt>Tổng diện tích đất</dt><dd>38,6 ha</dd></div>
-<div><dt>Chiều dài bến</dt><dd>1.100 m · 12 bến</dd></div>
-<div><dt>Bến tàu lớn</dt><dd>2 bến · 25.000 DWT</dd></div>
-<div><dt>Bến sà lan</dt><dd>10 bến · 2.500 DWT</dd></div>
-<div><dt>Cẩu bờ</dt><dd>14 cẩu cố định và di động</dd></div>
-<div><dt>Sức nâng</dt><dd>45 tấn · tầm với 30 m</dd></div>
-<div><dt>Diện tích kho</dt><dd>72.120 m²</dd></div></dl>
-<p>Luồng xe: vào cổng, dừng ở barrier làm thủ tục, chạy theo đường nội bộ đến bãi RTG (xe vào làn giữa khối, cẩu RTG nâng hạ) hoặc bãi RS (xe đỗ ở làn giữa các khối, xe nâng RS nâng hạ), rồi dừng kiểm tra ở cổng ra. Xe đầu kéo cảng chạy giữa cẩu bờ và bãi RTG.</p><p>Kích thước các hạng mục là gần đúng. Kéo để xoay, cuộn hoặc chụm hai ngón để thu phóng.</p></details>
-<nav class="p"><button data-v="over" class="on">Tổng quan</button><button data-v="gate">Cổng chính</button><button data-v="ship">Bến tàu</button><button data-v="top">Từ trên</button><button id="pz">Tạm dừng</button><button id="nt">Ban đêm</button></nav>
+<header class="p"><b>Cảng tổng hợp và Trung tâm Logistics CAMIL</b><span>Khu công nghiệp Cái Mép · 38,62 ha · dựng theo tọa độ VN2000</span></header>
+<div id="cmp" class="p" title="Hướng Bắc"><i id="cmpi">▲<br>N</i></div>
+<details id="info" class="p" open><summary>Thông số dự án</summary><dl>
+<div><dt>Tổng diện tích</dt><dd>386.217 m² (38,62 ha)</dd></div>
+<div><dt>Lô 29 / Lô 30</dt><dd>132.345 / 253.872 m²</dd></div>
+<div><dt>Mật độ xây dựng</dt><dd>32,33%</dd></div>
+<div><dt>Hệ số sử dụng đất</dt><dd>0,705</dd></div>
+<div><dt>Kho có mái (9A–9G)</dt><dd>111.400 m²</dd></div>
+<div><dt>Bãi container KB-7</dt><dd>31.405 m²</dd></div>
+<div><dt>Thiết bị bãi</dt><dd>4 RTG · 1 Reach Stacker</dd></div>
+<div><dt>Bến (giai đoạn 4)</dt><dd>2 tàu 25.000 DWT · 10 sà lan</dd></div>
+<div><dt>Cẩu bờ</dt><dd>14 cẩu</dd></div>
+<div><dt>Công suất</dt><dd>450.000 → 750.000 TEU/năm</dd></div></dl>
+<p id="pi"></p><p id="hud"></p>
+<p><b>Luồng xe một chiều:</b> xe vào làn VÀO (xanh) → dừng ở barrier làm thủ tục, nhận lệnh → chạy theo mũi tên trên vòng đường nội bộ → vào bãi. Tại bãi RTG, xe vào làn giữa khối, cẩu RTG nhấc container khỏi xe đặt xuống bãi (hoặc nhấc từ bãi lên xe). Tại bãi RS, xe đỗ ở làn rộng, xe nâng RS thao tác. Xe rỗng chạy tiếp theo vòng một chiều và ra làn RA (cam).</p>
+<p>Xe đỏ, xanh: đi bãi RTG KB-4, KB-3. Xe vàng: đi bãi RS KB-7 qua Cổng C. Xe cam: xe đầu kéo cảng chạy giữa cẩu bờ và bãi RTG.</p>
+<p>Vị trí và kích thước hạng mục là gần đúng theo hình quy hoạch. Kéo để xoay, cuộn hoặc chụm hai ngón để thu phóng.</p></details>
+<nav class="p"><button data-v="over" class="on">Tổng quan</button><button data-v="gate">Cổng A</button><button data-v="rtg">Bãi RTG</button><button data-v="rs">Bãi RS</button><button data-v="ship">Bến tàu</button><button data-v="barge">Bến sà lan</button><button data-v="top">Từ trên</button><hr>
+<button data-p="1">Giai đoạn 1</button><button data-p="2">2</button><button data-p="3">3</button><button data-p="4" class="on">4 · Toàn bộ</button><hr><button id="pz">Tạm dừng</button><button id="nt">Ban đêm</button></nav>
 <div id="err" class="p" hidden>Trình duyệt không khởi tạo được WebGL. Hãy bật tăng tốc phần cứng rồi tải lại trang.</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -40,111 +50,149 @@ button:hover{background:var(--ln)}button.on{background:var(--ac);color:#fff}butt
 if(innerWidth<700)$('info').open=false;
 let R;try{R=new T.WebGLRenderer({antialias:true});}catch(e){$('err').hidden=false;return;}
 R.setPixelRatio(Math.min(devicePixelRatio,2));$('app').prepend(R.domElement);
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,1,5,5000);
-const hemi=new T.HemisphereLight(0xffffff,0x6b7a5a,.8),sun=new T.DirectionalLight(0xfff2dc,.9);sun.position.set(-300,500,300);scene.add(hemi,sun);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,1,5,6000);
+const hemi=new T.HemisphereLight(0xffffff,0x6b7a5a,.8),sun=new T.DirectionalLight(0xfff2dc,.9);sun.position.set(-300,600,400);scene.add(hemi,sun);
 const mats={},mat=c=>mats[c]||(mats[c]=new T.MeshLambertMaterial({color:c,side:T.DoubleSide}));
 let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-// plan geometry (image pixels -> metres); scale from 38.6 ha
-const SITE=[[305,22],[515,92],[368,378],[132,410],[128,268],[135,190],[215,100]];
-let ar=0;SITE.forEach((p,i)=>{const q=SITE[(i+1)%SITE.length];ar+=p[0]*q[1]-q[0]*p[1];});
-const S=Math.sqrt(386000/(Math.abs(ar)/2)),X=p=>(p-250)*S,Z=p=>(p-215)*S;
-function box(w,h,d,c,x,y,z,ry,par){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y+h/2,z);m.rotation.y=ry||0;(par||scene).add(m);return m;}
-function flat(pts,c,y){const sh=new T.Shape(pts.map(p=>new T.Vector2(X(p[0]),-Z(p[1]))));const m=new T.Mesh(new T.ShapeGeometry(sh),mat(c));m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m;}
-function seg(a,b,w,h,c,y){const ax=X(a[0]),az=Z(a[1]),bx=X(b[0]),bz=Z(b[1]);box(Math.hypot(bx-ax,bz-az),h,w,c,(ax+bx)/2,y||0,(az+bz)/2,-Math.atan2(bz-az,bx-ax));}
-const ground=new T.Mesh(new T.PlaneGeometry(4000,4000),mat(0x7d8a63));ground.rotation.x=-Math.PI/2;ground.position.y=-.8;scene.add(ground);
-flat([[515,92],[780,-40],[780,700],[40,700],[40,450],[132,410],[368,378]],0x2a6b7c,-.4);
+// Hệ trục: x = Đông, z = -Bắc. Hệ cục bộ L xoay 29,5° để song song bờ sông (x: về phía sông, z: dọc bờ về phía nam-tây nam).
+const TH=-.5149,c0=Math.cos(.5149),s0=Math.sin(.5149),toL=(E,N)=>[c0*E-s0*N,-(s0*E+c0*N)];
+const SITE=[[89.9,454.9],[434,272.9],[442.4,267.5],[296.1,8.2],[133.2,-280.6],[-294.7,-342.4],[-336,6.8],[-326.6,79.5],[-283.9,139],[-144.5,256.8]],SL=SITE.map(p=>toL(p[0],p[1]));
+const LP=[0,1,2,3,4].map(()=>{const g=new T.Group();g.rotation.y=TH;scene.add(g);return g;});let cp=0;
+function box(w,h,d,c,x,y,z,ry,par){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y+h/2,z);m.rotation.y=ry||0;(par||LP[cp]).add(m);return m;}
+const bx=(x0,x1,z0,z1,h,c,y)=>box(x1-x0,h,z1-z0,c,(x0+x1)/2,y||0,(z0+z1)/2,0);
+function flat(pts,c,y){const m=new T.Mesh(new T.ShapeGeometry(new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1])))),mat(c));m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);}
+function qp(a,b,t,off){const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);let nx=dz/l,nz=-dx/l;if(nx*(a[0]+b[0])+nz*(a[1]+b[1])<0){nx=-nx;nz=-nz;}return{x:a[0]+dx*t+nx*off,z:a[1]+dz*t+nz*off,nx,nz,tx:dx/l,tz:dz/l,ry:-Math.atan2(dz,dx),l};}
+function strip(a,b,off,w,c,h,ext,ph){const p=qp(a,b,.5,off+w/2);box(p.l+ext,h,w,c,p.x,.05,p.z,p.ry,LP[ph||0]);}
+const ground=new T.Mesh(new T.PlaneGeometry(6000,6000),mat(0x8a9668));ground.rotation.x=-Math.PI/2;ground.position.y=-.8;scene.add(ground);
+flat([[442.4,267.5],[1400,700],[1400,-1400],[-260,-1400],[-260,-460],[-294.7,-342.4],[133.2,-280.6],[296.1,8.2]],0x2a6b7c,-.4);
 flat(SITE,0xcdd2d1,.1);
-// turning basin + channel
-const tb=new T.Mesh(new T.CircleGeometry(60*S,48),new T.MeshBasicMaterial({color:0x9fd0d6,transparent:true,opacity:.35}));tb.rotation.x=-Math.PI/2;tb.position.set(X(435),-.2,Z(415));scene.add(tb);
-// quay
-const Q1=[[515,92],[368,378]],Q2=[[368,378],[132,410]];
-function Qp(q,t,o){const ax=X(q[0][0]),az=Z(q[0][1]),dx=X(q[1][0])-ax,dz=Z(q[1][1])-az,L=Math.hypot(dx,dz),nx=dz/L,nz=-dx/L;return{x:ax+dx*t+nx*o,z:az+dz*t+nz*o,nx,nz,ry:-Math.atan2(dz,dx),L};}
-[Q1,Q2].forEach(q=>{seg(q[0],q[1],2,1.6,0xd6409f,0);const p=Qp(q,.5,-9);box(p.L,1.2,18,0x8d9395,p.x,0,p.z,p.ry);});
-// ===== Bố cục nội bộ dựng theo trục song song mép bến đông (x: về phía sông, z: dọc bến) =====
-const L=new T.Group();L.rotation.y=-.4775;scene.add(L);
-const CP=['#c0392b','#2e86c1','#27ae60','#e67e22','#7f8c8d','#f1c40f','#1abc9c','#8e44ad','#d35400','#34495e'],CI=[],CL=[];
-const addC=(x,y,z,ry,c)=>CI.push([x,y,z,ry,c]),addL=(x,y,z,ry,c)=>CL.push([x,y,z,ry,c]);
-const bx=(x0,x1,z0,z1,h,c,y)=>box(x1-x0,h,z1-z0,c,(x0+x1)/2,y||0,(z0+z1)/2,0,L),pick=()=>CP[Math.floor(rnd()*10)];
-// đường nội bộ: chỉ chạy giữa các khối, không cắt qua bãi hay kho
-[[-170,330,78,106],[164,186,-420,106],[186,310,-280,-264],[186,310,-134,-118],[186,310,12,28],[304,330,-440,185],[-19,9.2,-340,86],[70.8,99.2,-340,86],[-96,-81,-340,86],[-85,172,-130,-110],[-85,172,70,86],[-85,172,-362,-340],[-262,-165,76,106],[-269,-255,30,140],[-150,-136,106,178],[146,164,106,178],[-150,164,112,128],[-150,164,137,153],[-150,164,162,178]].forEach(r=>bx(r[0],r[1],r[2],r[3],.15,0x9aa0a2,.1));
-// 6 kho thẳng hàng, mỗi kho cách bãi >= 11 m và có đường bao quanh
-[-50,40,130].forEach(cx=>[[-340,-130],[-110,70]].forEach(r=>{const w=61.64;bx(cx-w/2,cx+w/2,r[0],r[1],12,0xc9d2d6);bx(cx-w/2-.4,cx+w/2+.4,r[0]-.4,r[1]+.4,.8,0x5f8fb0,12);bx(cx-1.2,cx+1.2,r[0]+8,r[1]-8,.7,0x2f5f80,12.8);}));
-// bãi RTG: khối 6 hàng + làn xe ở giữa, cẩu RTG bắc ngang; xe chạy vào làn giữa khối từ đường ngang
+[[5,6],[6,7],[7,8],[8,9],[9,0]].forEach(e=>strip(SL[e[0]],SL[e[1]],2,50,0x7c8183,.2,30));strip(SL[0],SL[1],2,35,0x7c8183,.2,30);
+[0,1,5,6,7,8,9].forEach(i=>strip(SL[i],SL[(i+1)%10],-.3,.6,0xb00020,2,0));
+// ===== vật liệu, container, nhãn =====
+const CP=['#c0392b','#2e86c1','#27ae60','#e67e22','#7f8c8d','#f1c40f','#1abc9c','#8e44ad','#d35400','#34495e'],CL=[[],[],[],[],[]],pick=()=>CP[Math.floor(rnd()*10)],addL=(x,y,z,ry,c)=>CL[cp].push([x,y,z,ry,c]);
+function inst(list,par){if(!list.length)return;const m=new T.InstancedMesh(new T.BoxGeometry(12.2,2.6,2.4),new T.MeshLambertMaterial({color:0xffffff}),list.length),m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();list.forEach((c,i)=>{e.set(0,c[3],0);q.setFromEuler(e);m4.compose(new T.Vector3(c[0],c[1],c[2]),q,new T.Vector3(1,1,1));m.setMatrixAt(i,m4);m.setColorAt(i,new T.Color(c[4]));});par.add(m);}
+function lab(t,x,y,z,par,k){k=k||1;const c=document.createElement('canvas');c.width=768;c.height=96;const g=c.getContext('2d');g.font='600 36px system-ui,sans-serif';g.textAlign='center';const w=g.measureText(t).width+44;g.fillStyle='rgba(8,24,30,.8)';g.fillRect((768-w)/2,14,w,68);g.fillStyle='#fff';g.fillText(t,384,62);
+const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false}));s.scale.set(240*k,30*k,1);s.position.set(x,y,z);par.add(s);}
+function wpv(W,u){for(let i=1;i<W.length;i++)if(u<=W[i][0]){const f=(u-W[i-1][0])/(W[i][0]-W[i-1][0]),e=f*f*(3-2*f);return W[i].slice(1).map((v,k)=>W[i-1][k+1]+(v-W[i-1][k+1])*e);}return W[W.length-1].slice(1);}
+// ===== đường nội bộ: vòng một chiều quanh khối kho, đường cắt giữa, đường vào cổng =====
+const FP=[],RD=[];cp=0;
+const rd=(a,b,c,d)=>{RD.push([a,b,c,d]);bx(a,b,c,d,.15,0x9aa0a2,.1);};
+[[-270,-110,-232,-200],[-136,-110,-300,110],[-136,249,-299,-282],[-10,26,-299,110],[-136,249,-114,-78],[-136,249,90,110],[126,158,-299,110],[0,32,-492,-299],[100,180,110,122],[-300,-136,-40,-10]].forEach(r=>rd(r[0],r[1],r[2],r[3]));
+// làn VÀO (xanh) và RA (cam) rõ ràng tại cổng A và cổng C, vạch giữa màu vàng
+bx(-270,-127,-228.5,-223.5,.03,0x6fae7a,.26);bx(-270,-127,-208.5,-203.5,.03,0xe4a24c,.26);bx(-270,-110,-216.3,-215.7,.03,0xf2d230,.26);
+bx(23.5,28.5,-492,-437,.03,0x6fae7a,.26);bx(3.5,8.5,-492,-412,.03,0xe4a24c,.26);bx(15.7,16.3,-492,-440,.03,0xf2d230,.26);
+// ===== kho 168 x 100 m thẳng hàng; 9G 80 x 50 m; 9A, 9B theo đường 965 =====
+function wh(x0,x1,z0,z1,h,ph,name){cp=ph;fp(x0,x1,z0,z1);bx(x0,x1,z0,z1,h,0xc9d2d6);bx(x0-.4,x1+.4,z0-.4,z1+.4,.8,0x5f8fb0,h);bx((x0+x1)/2-1.2,(x0+x1)/2+1.2,z0+8,z1-8,.7,0x2f5f80,h+.8);lab(name,(x0+x1)/2,h+16,(z0+z1)/2,LP[ph]);}
+function fp(a,b,c,d){FP.push([a,b,c,d]);}
+wh(-110,-10,-282,-114,14,3,'Kho 9E');wh(26,126,-282,-114,14,2,'Kho 9D · CFS');wh(-110,-10,-78,90,14,4,'Kho 9F');wh(26,126,-78,90,14,3,'Kho 9C');wh(-100,-20,-352,-302,9,1,'Kho 9G');
+function whR(E,N,wd,ln,ph,name){cp=ph;const p=toL(E,N);FP.push([p[0]-120,p[0]+120,p[1]-120,p[1]+120]);box(wd,14,ln,0xc9d2d6,p[0],0,p[1],-2.51);box(wd+.8,.8,ln+.8,0x5f8fb0,p[0],14,p[1],-2.51);lab(name,p[0],30,p[1],LP[ph]);}
+whR(-251,-177,100,210,4,'Kho 9A');whR(-91,-177,100,192,4,'Kho 9B');
+// ===== bãi RTG: khối 6 hàng x 4 tầng, làn xe ở giữa, ray RTG hai bên, ô trống để RTG hạ/nhấc container =====
 const rtg=[];
-[203,241,279].forEach(xc=>[[-410,-280],[-264,-134],[-118,12]].forEach(s=>{bx(xc-13,xc+13,s[0],s[1],.12,0xb4babc,.1);bx(xc-3,xc+3,s[0],s[1],.1,0x8f9699,.22);
-for(let z=s[0]+9.5;z<s[1]-6;z+=13)for(const dx of[-10.5,-7.5,-4.5,4.5,7.5,10.5]){if(rnd()<.12)continue;const h=1+Math.floor(rnd()*4),c=pick();for(let k=0;k<h;k++)addL(xc+dx,k*2.7+1.5,z,Math.PI/2,c);}
-const g=new T.Group();[-13,13].forEach(x=>[-3.5,3.5].forEach(z=>box(1.2,14,1.2,0xe0b020,x,0,z,0,g)));[-3.5,3.5].forEach(z=>box(28,1.3,1.5,0xe0b020,0,14,z,0,g));box(26,1,6,0xc89a10,0,14.8,0,0,g);g.position.set(xc,0,(s[0]+s[1])/2);L.add(g);rtg.push({g,z0:s[0]+12,z1:s[1]-12,ph:rnd()*6});}));
-// bãi RS: khối 3 hàng, giữa các khối là làn rộng 16 m để xe đỗ và xe nâng RS nâng hạ
-[[128,137],[153,162]].forEach(b=>{bx(-135,145,b[0]-.3,b[1]+.3,.12,0xb4babc,.1);for(let x=-123;x<138;x+=13)for(let r=0;r<3;r++){if(rnd()<.1)continue;const h=1+Math.floor(rnd()*4),c=pick();for(let k=0;k<h;k++)addL(x,k*2.7+1.5,b[0]+1.5+r*3,0,c);}});
-[[-120,-80],[-70,-30]].forEach(r=>bx(-148,-112,r[0],r[1],9,0xb5651d));
-// cổng chính: 2 làn vào + 1 làn ra, mái che, cổng OCR, nhà bảo vệ, barrier
-const GX=-190,arms=[];
-bx(GX-3,GX+3,88,96,.4,0xb8bcbd,.1);bx(GX-2,GX+2,89.5,94.5,3.2,0x6b4fa0,.5);bx(GX-10,GX+10,74,108,.8,0xe6e8e8,6);
-[[-8,76],[8,76],[-8,106],[8,106]].forEach(p=>bx(GX+p[0]-.4,GX+p[0]+.4,p[1]-.4,p[1]+.4,6,0x8a9093));
-bx(GX-15,GX-14,75,76,5,0x2b4a57);bx(GX-15,GX-14,107,108,5,0x2b4a57);bx(GX-15,GX-14,75,108,.7,0x2b4a57,5);
-[79,84,100].forEach(lz=>{const g=new T.Group();g.position.set(GX,1.1,lz-2.25);L.add(g);box(.3,.3,4.5,0xd62828,0,0,2.25,0,g);box(.6,1.1,.6,0x444,0,-1.1,0,0,g);arms.push({g,lz});});
-const trs=new T.InstancedMesh(new T.SphereGeometry(4.2,8,6),mat(0x3d7a3a),90),mq=new T.Matrix4();for(let i=0;i<90;i++){mq.setPosition(-158+rnd()*9,5,-150+rnd()*210);trs.setMatrixAt(i,mq);}L.add(trs);
-// quay cranes
-const cranes=[];
-function crane(p){const g=new T.Group(),c=0xcf4b32;[-6,6].forEach(x=>[-8,8].forEach(z=>box(1.2,30,1.2,c,x,0,z,0,g)));box(54,2,3,c,7,30,0,0,g);box(12,4,9,0x8a2f20,-14,28,0,0,g);
-const tr=new T.Group();tr.position.y=31;g.add(tr);box(3,1.5,3,0x333,0,0,0,0,tr);const sp=new T.Group();tr.add(sp);box(.15,18,.15,0x222,0,-18,0,0,sp);box(12.2,2.6,2.4,0xe9c46a,0,-21,0,0,sp);
-g.position.set(p.x,0,p.z);g.rotation.y=-Math.atan2(p.nz,p.nx);scene.add(g);cranes.push({tr,sp,ph:rnd()*6});}
-// vessels (south quay)
+function rtgYard(xc,z0,z1,ph){cp=ph;fp(xc-14,xc+14,z0,z1);bx(xc-13,xc+13,z0,z1,.12,0xb4babc,.1);bx(xc-3,xc+3,z0,z1,.1,0x8f9699,.22);[-13,13].forEach(d=>bx(xc+d-.3,xc+d+.3,z0,z1,.25,0x333333,.2));bx(xc-.15,xc+.15,z0,z1,.05,0xf2f2f2,.32);
+const zs=z0+61.5;for(let z=z0+9.5;z<z1-6;z+=13)for(const dx of[-10.5,-7.5,-4.5,4.5,7.5,10.5]){if(rnd()<.12||(dx===-4.5&&Math.abs(z-zs)<7))continue;const h=1+Math.floor(rnd()*4),c=pick();for(let k=0;k<h;k++)addL(xc+dx,k*2.7+1.5,z,Math.PI/2,c);}
+const g=new T.Group();[-13,13].forEach(x=>[-3.5,3.5].forEach(z=>box(1.2,14,1.2,0xe0b020,x,0,z,0,g)));[-3.5,3.5].forEach(z=>box(28,1.3,1.5,0xe0b020,0,14,z,0,g));box(26,1,6,0xc89a10,0,14.8,0,0,g);
+const tro=new T.Group();tro.position.y=14;g.add(tro);box(3,1,3.5,0x555555,0,-.6,0,0,tro);const cb=new T.Mesh(new T.BoxGeometry(.2,1,.2),mat(0x222222));tro.add(cb);const spr=new T.Group();tro.add(spr);box(2.4,.4,12.2,0x222222,0,0,0,0,spr);
+g.position.set(xc,0,(z0+z1)/2);LP[ph].add(g);const slot=box(2.4,2.6,12.2,pick(),xc-4.5,.3,zs,0,LP[ph]),car=box(2.4,2.6,12.2,pick(),0,0,0,0,LP[ph]);slot.visible=false;car.visible=false;
+const b={g,tro,cb,spr,slot,car,xc,zs,z0:z0+12,z1:z1-12,ph:rnd()*6,act:0};b.run=(t,p)=>{b.act=1;const dr=t.mode==='drop',W=dr?[[0,xc,9],[.15,xc,9],[.35,xc,4.5],[.5,xc,9],[.7,xc-4.5,9],[.85,xc-4.5,3.3],[.93,xc-4.5,3.3],[1,xc-4.5,9]]:[[0,xc,9],[.12,xc,9],[.3,xc-4.5,9],[.45,xc-4.5,3.3],[.6,xc-4.5,9],[.78,xc,9],[.9,xc,4.5],[1,xc,9]],v=wpv(W,p);
+g.position.z+=(zs-g.position.z)*.25;tro.position.x=v[0]-xc;spr.position.y=v[1]-14;cb.scale.y=Math.max(.1,14-v[1]);cb.position.y=(v[1]-14)/2;
+const at2=dr?(p>=.35&&p<.9):(p>=.45&&p<.9);car.visible=at2;car.position.set(v[0],v[1]-1.6+1.3,zs);t.cont.visible=dr?p<.35:p>=.9;slot.visible=dr?p>=.9:p<.45;};rtg.push(b);lab(xc<190?'KB-'+(ph===2?4:3)+' · RTG':'',xc,30,(z0+z1)/2,LP[ph],.6);return b;}
+const RA1=rtgYard(171,-282,-114,2),RA2=rtgYard(221,-282,-114,2),RB1=rtgYard(171,-78,90,3),RB2=rtgYard(221,-78,90,3);
+// ===== bãi RS KB-7 (container lộ thiên): khối 3 hàng, làn rộng 16 m giữa các khối =====
+cp=1;FP.push([30,232,-446,-299]);bx(30,232,-446,-299,.12,0xb9bec0,.1);for(let i=0;i<5;i++){const z0=-426+25*i;bx(30,232,z0+9,z0+9.2,.05,0xf2f2f2,.3);for(let x=38;x<220;x+=13)for(let r=0;r<3;r++){if(rnd()<.1||(i===0&&r===0&&Math.abs(x-129)<7))continue;const h=1+Math.floor(rnd()*4),c=pick();for(let k=0;k<h;k++)addL(x,k*2.7+1.5,z0+1.5+r*3,0,c);}}
+lab('Bãi RS KB-7 · container lộ thiên',130,30,-372,LP[1]);
+// ===== bến (giai đoạn 4): 10 bến sà lan dọc bờ đông, 2 bến tàu 25.000 DWT dọc bờ nam, 14 cẩu bờ =====
+cp=4;const QE=[SL[2],SL[4]],QS=[SL[4],SL[5]],cranes=[];
+[QE,QS].forEach(q=>{const p=qp(q[0],q[1],.5,0);box(p.l,1.2,18,0x8d9395,qp(q[0],q[1],.5,-9).x,0,qp(q[0],q[1],.5,-9).z,p.ry);box(p.l,1.6,.6,0xd6409f,p.x,0,p.z,p.ry);box(p.l,1,.8,0x1a1a1a,qp(q[0],q[1],.5,.5).x,0,qp(q[0],q[1],.5,.5).z,p.ry);for(let d=15;d<p.l;d+=25){const b=qp(q[0],q[1],d/p.l,-1.5);box(.9,1.1,.9,0xe9c46a,b.x,1.2,b.z,0);}});
 function hull(L,W,H){const sh=new T.Shape();sh.moveTo(-L/2,-W/2);sh.lineTo(L/2-W,-W/2);sh.lineTo(L/2,0);sh.lineTo(L/2-W,W/2);sh.lineTo(-L/2,W/2);sh.closePath();const g=new T.ExtrudeGeometry(sh,{depth:H,bevelEnabled:false});g.rotateX(-Math.PI/2);return g;}
-function vessel(q,t,L,W,H,off,col,rows,hi){const p=Qp(q,t,off),m=new T.Mesh(hull(L,W,H),mat(col));m.position.set(p.x,-1.5,p.z);m.rotation.y=p.ry;scene.add(m);
-const cs=Math.cos(p.ry),sn=Math.sin(p.ry),W2=(x,z)=>[p.x+x*cs+z*sn,p.z-x*sn+z*cs];
-const sb=W2(-L/2+10,0);box(10,H*1.9,W*.7,0xeeeeee,sb[0],H-1.5,sb[1],p.ry);
-for(let x=-L/2+26;x<L/2-W-6;x+=13)for(let z=-rows;z<=rows;z++){const h=1+Math.floor(rnd()*hi),w=W2(x,z*2.5);for(let k=0;k<h;k++)addC(w[0],H-1.5+k*2.7+1.4,w[1],p.ry,CP[Math.floor(rnd()*10)]);}
-return p;}
-[.27,.73].forEach(t=>{vessel(Q2,t,180,28,12,19,0x1d3557,3,3);[-40,40].forEach(o=>crane(Qp(Q2,t+o/Qp(Q2,0,0).L,-5)));});
-// barges (east quay)
-for(let i=0;i<10;i++){const t=(i+.5)/10;vessel(Q1,t,58,12,3,9,0x6d4c41,2,2);crane(Qp(Q1,t,-5));}
-// container instances
-const ci=new T.InstancedMesh(new T.BoxGeometry(12.2,2.6,2.4),new T.MeshLambertMaterial({color:0xffffff}),CI.length),m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();
-CI.forEach((c,i)=>{e.set(0,c[3],0);q.setFromEuler(e);m4.compose(new T.Vector3(c[0],c[1],c[2]),q,new T.Vector3(1,1,1));ci.setMatrixAt(i,m4);ci.setColorAt(i,new T.Color(c[4]));});scene.add(ci);
-inst(CL,L);
-function inst(list,par){const m=new T.InstancedMesh(new T.BoxGeometry(12.2,2.6,2.4),new T.MeshLambertMaterial({color:0xffffff}),list.length),m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();list.forEach((c,i)=>{e.set(0,c[3],0);q.setFromEuler(e);m4.compose(new T.Vector3(c[0],c[1],c[2]),q,new T.Vector3(1,1,1));m.setMatrixAt(i,m4);m.setColorAt(i,new T.Color(c[4]));});par.add(m);}
+function ship(q,t,Ln,W,H,off,col,rows,hi,name){const p=qp(q[0],q[1],t,off),m=new T.Mesh(hull(Ln,W,H),mat(col));m.position.set(p.x,-1.5,p.z);m.rotation.y=p.ry;LP[4].add(m);
+const A=(lx,lz)=>[p.x+p.tx*lx+p.nx*lz,p.z+p.tz*lx+p.nz*lz],sb=A(-Ln/2+9,0);box(9,H*1.7,W*.7,0xeeeeee,sb[0],H-1.5,sb[1],p.ry);box(2.4,H*.9,2.4,0xc62828,sb[0],H*2.7-1.5,sb[1],p.ry);box(Ln-W-6,.7,W-1,0x2b3a44,A(0,0)[0],H-1.5,A(0,0)[1],p.ry);
+for(let x=-Ln/2+22;x<Ln/2-W-6;x+=13)for(let z=-rows;z<=rows;z++){const h=1+Math.floor(rnd()*hi),w=A(x,z*2.7);for(let k=0;k<h;k++)addL(w[0],H-1.2+k*2.7+1.4,w[1],p.ry,pick());}
+lab(name,p.x,H+26,p.z,LP[4],.8);return p;}
+function crane(p){const g=new T.Group(),c=0xcf4b32;[-6,6].forEach(x=>[-8,8].forEach(z=>box(1.2,30,1.2,c,x,0,z,0,g)));[-6,6].forEach(x=>box(1.2,1.4,17,c,x,27.6,0,0,g));box(56,2,3.4,c,7,30,0,0,g);box(12,4,8,0x8a2f20,-14,28,0,0,g);box(1,9,1,c,-4,31,0,0,g);
+const tro=new T.Group();tro.position.set(10,30,0);g.add(tro);box(4,2,4,0x444444,0,-2.4,0,0,tro);const cb=new T.Mesh(new T.BoxGeometry(.2,1,.2),mat(0x222222));tro.add(cb);const spr=new T.Group();tro.add(spr);box(12.2,.4,2.4,0x222222,0,0,0,0,spr);const ct=box(12.2,2.6,2.4,pick(),0,-2.8,0,0,spr);ct.visible=false;
+g.position.set(p.x,0,p.z);g.rotation.y=-Math.atan2(p.nz,p.nx);LP[4].add(g);cranes.push({tro,cb,spr,ct,ph:rnd()});}
+[.27,.73].forEach((t,i)=>{ship(QS,t,170,27,12,19,0x1d3557,3,3,'Tàu 25.000 DWT · bến '+(i+1));[-38,38].forEach(o=>crane(qp(QS[0],QS[1],t+o/qp(QS[0],QS[1],0,0).l,-6)));});
+for(let i=0;i<10;i++){const t=(i+.5)/10;ship(QE,t,58,12,3,10,0x6d4c41,1,2,i%3?'':'Sà lan 2.500 DWT');crane(qp(QE[0],QE[1],t,-6));}
+const CW=[[0,4,-6],[.2,30,-6],[.4,30,-19],[.55,30,-6],[.8,4,-6],[.9,4,-26],[1,4,-6]];
+// ===== công trình hành chính, dịch vụ, hạ tầng (số tầng x 4 m) =====
+function ob(x0,x1,z0,z1,fl,c,ph,name){cp=ph;fp(x0,x1,z0,z1);bx(x0,x1,z0,z1,fl*4,c);bx(x0-.3,x1+.3,z0-.3,z1+.3,.6,0x555d61,fl*4);if(name)lab(name,(x0+x1)/2,fl*4+14,(z0+z1)/2,LP[ph]);}
+ob(-190,-176,-285,-249,5,0xb5651d,1,'Văn phòng 1');ob(-172,-164,-285,-277,1,0x8d6e63,1);ob(-196,-171,-195,-155,7,0xd9a066,2,'TT kiểm tra chuyên ngành');ob(-165,-139,-195,-155,2,0xa1887f,2);ob(-160,-145,-110,-95,2,0xb5651d,3,'Nhà điều hành bãi');
+ob(-248,-220,-148,-45,7,0xe07a3f,4,'Văn phòng 2 · hành chính');ob(-262,-226,10,101,5,0xe07a3f,4,'Văn phòng 2 · dịch vụ');
+ob(110,134,125,167,1,0x8a9a9f,1,'Xưởng sửa chữa');ob(142,152,130,144,1,0x6b7b80,1);ob(160,172,125,145,1,0x6b7b80,1);
+cp=1;bx(5,9,-436,-420,.3,0x3a3f42,.1);bx(23,27,-436,-420,.3,0x3a3f42,.1);
+// ===== cổng: mỗi cổng 2 làn VÀO + 2 làn RA, nhà bảo vệ, mái che, barrier =====
+const arms=[];
+function gate(px,pz,ry,ph,name){const g=new T.Group();g.position.set(px,0,pz);g.rotation.y=ry;LP[ph].add(g);
+box(6,.4,5,0xb8bcbd,0,.1,0,0,g);box(4,3.2,4,0x6b4fa0,0,.5,0,0,g);box(22,.8,28,0xe6e8e8,0,6,0,0,g);
+[[-9,-13],[9,-13],[-9,13],[9,13]].forEach(p=>box(.8,6,.8,0x8a9093,p[0],0,p[1],0,g));
+[-10,-5,5,10].forEach(lz=>{const a=new T.Group();a.position.set(0,1.1,lz-2.2);g.add(a);box(.3,.3,4.4,lz<0?0x2e9e4f:0xd62828,0,0,2.2,0,a);box(.6,1.1,.6,0x444444,0,-1.1,0,0,a);arms.push({g:a,x:px+lz*Math.sin(ry),z:pz+lz*Math.cos(ry),hx:Math.cos(ry),hz:-Math.sin(ry),use:Math.abs(lz)===10,out:lz>0});});
+lab(name,px,16,pz,LP[ph]);}
+gate(-214,-216,0,1,'Cổng A · VÀO (trên) / RA (dưới)');gate(-292,-25,0,3,'Cổng B');gate(16,-446,-Math.PI/2,1,'Cổng C · VÀO (phải) / RA (trái)');
+// ===== cây xanh: chỉ trồng trong dải cách ly sát hàng rào, tránh đường, bãi, công trình =====
+cp=0;const inP=(x,z)=>{let c=false;for(let i=0,j=9;i<10;j=i++){const a=SL[i],b=SL[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+const dE=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],f=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-dx*f,z-a[1]-dz*f);};
+const dB=(x,z)=>Math.min(...[0,1,5,6,7,8,9].map(i=>dE(x,z,SL[i],SL[(i+1)%10]))),inR=(x,z,r,p)=>r.some(a=>x>a[0]-p&&x<a[1]+p&&z>a[2]-p&&z<a[3]+p);
+const trs=new T.InstancedMesh(new T.SphereGeometry(4.2,8,6),mat(0x3d7a3a),170),mq=new T.Matrix4();let nt=0;
+for(let k=0;k<6000&&nt<170;k++){const x=-330+rnd()*600,z=-460+rnd()*900;if(!inP(x,z)||dB(x,z)<9||dB(x,z)>28||inR(x,z,RD,10)||inR(x,z,FP,8))continue;mq.setPosition(x,5,z);trs.setMatrixAt(nt++,mq);}trs.count=nt;LP[0].add(trs);
+lab('Sông Tắc Lớn',420,24,-120,LP[0]);lab('Đường 965',-350,22,30,LP[0]);lab('Đường D1',60,22,-520,LP[0]);
+// ===== luồng xe một chiều: vòng quanh khối kho, vào theo làn VÀO, ra theo làn RA =====
 function mkPath(pts,st){const sl=[0];for(let i=1;i<pts.length;i++)sl.push(sl[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
-const stops=st.map(s=>{let best=1e9,d=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=sl[i]-sl[i-1],f=Math.max(0,Math.min(1,((s[0]-a[0])*(b[0]-a[0])+(s[1]-a[1])*(b[1]-a[1]))/(l*l))),e=Math.hypot(a[0]+(b[0]-a[0])*f-s[0],a[1]+(b[1]-a[1])*f-s[1]);if(e<best){best=e;d=sl[i-1]+l*f;}}return[d,s[2]];}).sort((a,b)=>a[0]-b[0]);return{pts,sl,L:sl[sl.length-1],stops};}
+const stops=st.map(s=>{let best=1e9,d=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=sl[i]-sl[i-1],f=Math.max(0,Math.min(1,((s[0]-a[0])*(b[0]-a[0])+(s[1]-a[1])*(b[1]-a[1]))/(l*l))),e=Math.hypot(a[0]+(b[0]-a[0])*f-s[0],a[1]+(b[1]-a[1])*f-s[1]);if(e<best){best=e;d=sl[i-1]+l*f;}}return[d,s[2],s[3]];}).sort((a,b)=>a[0]-b[0]);return{pts,sl,L:sl[sl.length-1],stops};}
 function at(P,d){let i=1;while(P.sl[i]<d)i++;const a=P.pts[i-1],b=P.pts[i],f=(d-P.sl[i-1])/(P.sl[i]-P.sl[i-1]);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,-Math.atan2(b[1]-a[1],b[0]-a[0])];}
-// xe ngoài: vào cổng (dừng ở barrier) -> bãi RTG hoặc bãi RS -> ra cổng (dừng kiểm tra). Xe đầu kéo cảng: cẩu bờ <-> bãi RTG
-const PA=mkPath([[-262,84],[176,84],[176,22],[241,22],[241,-126],[182,-126],[182,100],[-262,100],[-262,84]],[[-198,84,2.5],[241,-60,3],[-182,100,1.5]]);
-const PB=mkPath([[-262,84],[-142,84],[-142,120],[152,120],[152,145],[-148,145],[-148,100],[-262,100],[-262,84]],[[-198,84,2.5],[60,120,3],[-40,145,3],[-182,100,1.5]]);
-const PC=mkPath([[320,-400],[320,-272],[279,-272],[279,-126],[327,-126],[327,-400],[320,-400]],[[279,-200,3]]);
-const trucks=[];function fleet(P,n,col){for(let i=0;i<n;i++){const g=new T.Group();box(3,2.8,2.6,col,6.5,.6,0,0,g);box(12,.8,2.5,0x555a5d,-.5,.6,0,0,g);box(12.2,2.6,2.4,pick(),-.5,1.4,0,0,g);L.add(g);const d=i*P.L/n;trucks.push({g,P,d,si:P.stops.filter(s=>s[0]<d).length,w:0,x:0,z:0});}}
-fleet(PA,5,0xd62828);fleet(PB,4,0x2a6f97);fleet(PC,5,0xf2b705);
-const rsv=[[116,0],[149,2]].map(a=>{const g=new T.Group();box(7,2.8,3.2,0xc62828,0,.4,0,0,g);box(10,1.1,1.2,0x333,5,3.4,0,0,g);L.add(g);return{g,z:a[0],ph:a[1]};});
-function step(dt){rtg.forEach(r=>{r.g.position.z=r.z0+(r.z1-r.z0)*(.5+.5*Math.sin(tt*.12+r.ph));});
-rsv.forEach(r=>{const s=tt*.12+r.ph;r.g.position.set(-100+100*(1+Math.sin(s)),0,r.z);r.g.rotation.y=Math.cos(s)>0?0:Math.PI;});
-trucks.forEach(t=>{if(t.w>0)t.w-=dt;else{const mv=dt*9,s=t.P.stops[t.si];t.d+=mv;if(s&&t.d>=s[0]&&t.d-mv<s[0]){t.d=s[0];t.w=s[1];t.si++;}if(t.d>=t.P.L){t.d-=t.P.L;t.si=0;}}
-const p=at(t.P,t.d);t.x=p[0];t.z=p[1];t.g.position.set(p[0],.2,p[1]);t.g.rotation.y=p[2];});
-arms.forEach(a=>{let o=false;trucks.forEach(t=>{if(Math.abs(t.z-a.lz)<4&&((a.lz<90&&t.w<1&&t.x>GX-9&&t.x<GX+14)||(a.lz>90&&t.w<.8&&t.x>GX-14&&t.x<GX+9)))o=true;});a.g.rotation.x+=((o?-1.45:0)-a.g.rotation.x)*.2;});}
-function lab(t,x,y,z,par){const c=document.createElement('canvas');c.width=768;c.height=96;const g=c.getContext('2d');g.font='600 36px system-ui,sans-serif';g.textAlign='center';const w=g.measureText(t).width+44;g.fillStyle='rgba(8,24,30,.8)';g.fillRect((768-w)/2,14,w,68);g.fillStyle='#fff';g.fillText(t,384,62);
-const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false}));s.scale.set(240,30,1);s.position.set(x,y,z);par.add(s);}
-[['2 bến tàu 25.000 DWT',250,440,40],['10 bến sà lan 2.500 DWT',500,235,40],['Bồn quay trở',435,415,25],['Luồng vào cảng',500,520,25]].forEach(l=>lab(l[0],X(l[1]),l[3],Z(l[2]),scene));
-[['Cổng chính · barrier · kiểm tra giấy tờ',-190,92,18],['Bãi RTG · container hàng xuất nhập',241,-200,34],['Bãi RS · container rỗng, lưu bãi',-5,145,24],['Khu kho 72.120 m²',40,-120,24],['Văn phòng điều hành',-130,-75,18]].forEach(l=>lab(l[0],l[1],l[3],l[2],L));
-// camera
-const V={over:{r:900,th:0,ph:.95,x:0,z:0},ship:{r:300,th:.35,ph:1.15,x:X(250),z:Z(395)},top:{r:1000,th:0,ph:.02,x:0,z:0}};
-L.updateMatrixWorld(true);const gv=L.localToWorld(new T.Vector3(-190,0,92));V.gate={r:200,th:-2.05,ph:1.05,x:gv.x,z:gv.z};
-let cur={...V.over},goal={...V.over},paused=false,tt=0;
+// RS: xe nâng Reach Stacker (nâng container từ xe đỗ ở làn xuống ô bãi, hoặc ngược lại)
+cp=1;const RSg=new T.Group();box(7,2.8,3.2,0xc62828,0,.4,0,0,RSg);box(2.4,1.6,2.4,0x222222,-2,3.2,0,0,RSg);RSg.position.set(129,0,-431);LP[1].add(RSg);
+const boom=box(1,.9,1.1,0x333333,0,0,0,0,LP[1]),rsp=box(12.2,.4,2.4,0x222222,0,0,0,0,LP[1]),rsCar=box(12.2,2.6,2.4,pick(),0,0,0,0,LP[1]),rsSlot=box(12.2,2.6,2.4,pick(),129,.3,-424.5,0,LP[1]);rsCar.visible=false;rsSlot.visible=false;
+const RSJ={act:0,run(t,p){RSJ.act=1;const dr=t.mode==='drop',W=dr?[[0,129,9,-437],[.15,129,9,-437],[.35,129,4.5,-437],[.5,129,9,-437],[.7,129,9,-424.5],[.85,129,3.3,-424.5],[.93,129,3.3,-424.5],[1,129,9,-424.5]]:[[0,129,9,-424.5],[.3,129,3.3,-424.5],[.45,129,3.3,-424.5],[.6,129,9,-424.5],[.78,129,9,-437],[.9,129,4.5,-437],[1,129,9,-437]],v=wpv(W,p);
+RSJ.tip(v[0],v[1],v[2]);const att=dr?(p>=.35&&p<.9):(p>=.45&&p<.9);rsCar.visible=att;rsCar.position.set(v[0],v[1]-1.6+1.3,v[2]);t.cont.visible=dr?p<.35:p>=.9;rsSlot.visible=dr?p>=.9:p<.45;},
+tip(x,y,z){const px=RSg.position.x,pz=RSg.position.z,tr=-Math.atan2(z-pz,x-px);let d=tr-RSg.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));RSg.rotation.y+=d*.2;
+const a=new T.Vector3(px,3.8,pz),b=new T.Vector3(x,y,z),dir=b.clone().sub(a),l=dir.length();boom.position.copy(a.clone().add(b).multiplyScalar(.5));boom.scale.x=l;boom.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),dir.normalize());rsp.position.set(x,y,z);}};
+RSJ.tip(135,6,-431);
+const P1=mkPath([[-262,-226],[-127,-226],[-127,-294],[171,-294],[171,-100],[146,-100],[146,105],[-127,105],[-127,-206],[-262,-206],[-262,-226]],[[-226,-226,2.5],[171,-220.5,7,RA1],[-202,-206,1.5]]);
+const P2=mkPath([[-262,-226],[-127,-226],[-127,-294],[146,-294],[146,-88],[221,-88],[221,105],[-127,105],[-127,-206],[-262,-206],[-262,-226]],[[-226,-226,2.5],[221,-16.5,7,RB2],[-202,-206,1.5]]);
+const P3=mkPath([[26,-490],[26,-437],[229,-437],[229,-412],[6,-412],[6,-490],[26,-490]],[[26,-458,2.5],[129,-437,7,RSJ],[6,-434,1.5]]);
+const P4=mkPath([[239,-400],[239,-92],[221,-92],[221,-290],[250,-290],[250,-400],[239,-400]],[[221,-220.5,7,RA2]]);
+const trucks=[];function fleet(P,n,col,ph){for(let i=0;i<n;i++){const g=new T.Group();box(3,2.8,2.6,col,6.5,.6,0,0,g);box(12,.8,2.5,0x555a5d,-.5,.6,0,0,g);const cont=box(12.2,2.6,2.4,pick(),-.5,1.4,0,0,g);LP[0].add(g);const d=i*P.L/n;trucks.push({g,P,d,ph,cont,mode:i%2?'pick':'drop',si:P.stops.filter(s=>s[0]<d).length,w:0,jd:1,job:null,x:0,z:0});cont.visible=i%2===0;}}
+fleet(P1,4,0xd62828,2);fleet(P2,4,0x2a6f97,3);fleet(P3,4,0xf2b705,1);fleet(P4,4,0xff8c1a,4);
+// mũi tên chỉ chiều đi trên mọi tuyến một chiều
+{const ar=new T.InstancedMesh(new T.ConeGeometry(1.4,4.5,3).rotateZ(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff}),400),m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();let n=0;[P1,P2,P3,P4].forEach(P=>{for(let d=20;d<P.L-5;d+=42){const a=at(P,d);e.set(0,a[2],0);q.setFromEuler(e);m4.compose(new T.Vector3(a[0],.32,a[1]),q,new T.Vector3(1,.2,1));ar.setMatrixAt(n++,m4);}});ar.count=n;LP[0].add(ar);}
+for(let p=1;p<5;p++)inst(CL[p],LP[p]);
+// ===== thời gian, camera, giao diện =====
+LP[0].updateMatrixWorld(true);const wp=(x,z)=>LP[0].localToWorld(new T.Vector3(x,0,z));
+function view(x,z,nx,nz,r,ph){const a=wp(x,z),b=wp(x+nx,z+nz);return{r,th:Math.atan2(b.x-a.x,b.z-a.z),ph,x:a.x,z:a.z};}
+const q1=qp(QS[0],QS[1],.5,0),V={over:{r:1150,th:0,ph:.9,x:0,z:0},top:{r:1150,th:0,ph:.02,x:0,z:0},gate:view(-214,-216,-1,0,230,1),rtg:view(190,-200,0,1,300,1),rs:view(130,-370,0,1,300,1),ship:view(q1.x,q1.z,q1.nx,q1.nz,420,.95),barge:view(254,-150,1,0,420,.95)};
+let cur={...V.over},goal={...V.over},paused=false,tt=0,phase=4,hudT=0;
+const PH=['Giai đoạn 1 (Q3/2023 – Q3/2024) · Cảng cạn: văn phòng 1, nhà để xe, Cổng A và C, xưởng sửa chữa, kho 9G, bãi RS KB-7.','Giai đoạn 2 (Q2/2024 – Q4/2025) · Trung tâm kiểm tra chuyên ngành, nhà để xe 7, kho CFS 9D và bãi RTG KB-4.','Giai đoạn 3 (Q1/2026 – Q4/2027) · Trung tâm logistics: kho 9C, 9E, bãi RTG KB-3, nhà điều hành bãi, Cổng B.','Giai đoạn 4 (Q1/2027 – Q4/2029) · Hoàn thiện: văn phòng 2, kho 9A, 9B, 9F. Mô phỏng bến thủy nội địa dự phòng: 2 bến tàu 25.000 DWT, 10 bến sà lan, 14 cẩu bờ.'];
+function setPhase(n){phase=n;LP.forEach((g,i)=>g.visible=i<=n);document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===n));$('pi').textContent=PH[n-1];}setPhase(4);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPhase(+b.dataset.p));
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}addEventListener('resize',size);size();
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{goal={...V[b.dataset.v]};document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));});
 $('pz').onclick=e=>{paused=!paused;e.target.classList.toggle('on',paused);e.target.textContent=paused?'Tiếp tục':'Tạm dừng';};
-let night=false;$('nt').onclick=e=>{night=!night;e.target.classList.toggle('on',night);const c=night?0x0a1620:0xbfd8e6;scene.background=new T.Color(c);scene.fog=new T.Fog(c,1400,3200);hemi.intensity=night?.28:.8;sun.intensity=night?.2:.9;};
-scene.background=new T.Color(0xbfd8e6);scene.fog=new T.Fog(0xbfd8e6,1400,3200);
+scene.background=new T.Color(0xbfd8e6);scene.fog=new T.Fog(0xbfd8e6,1800,4200);
+let night=false;$('nt').onclick=e=>{night=!night;e.target.classList.toggle('on',night);const c=night?0x0a1620:0xbfd8e6;scene.background=new T.Color(c);scene.fog=new T.Fog(c,1800,4200);hemi.intensity=night?.28:.8;sun.intensity=night?.2:.9;};
 const ptr=new Map();let pd=0;const cv=R.domElement;
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);};
 cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pd=0;};
 cv.onpointermove=e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
 if(ptr.size===1){goal.th-=(e.clientX-o[0])*.006;goal.ph=Math.min(1.5,Math.max(.02,goal.ph-(e.clientY-o[1])*.005));}
-else if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)goal.r=Math.min(2200,Math.max(60,goal.r*pd/d));pd=d;}};
-cv.onwheel=e=>{e.preventDefault();goal.r=Math.min(2200,Math.max(60,goal.r*(1+e.deltaY*.001)));};
+else if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)goal.r=Math.min(2600,Math.max(60,goal.r*pd/d));pd=d;}};
+cv.onwheel=e=>{e.preventDefault();goal.r=Math.min(2600,Math.max(60,goal.r*(1+e.deltaY*.001)));};
+function step(dt){RSJ.act=0;rtg.forEach(r=>r.act=0);
+trucks.forEach(t=>{t.g.visible=phase>=t.ph;
+if(t.w>0){t.w-=dt;if(t.job){t.job.run(t,Math.max(0,Math.min(1,1-t.w/t.jd)));if(t.w<=0)t.job=null;}}
+else{const mv=dt*9,s=t.P.stops[t.si];t.d+=mv;if(s&&t.d>=s[0]&&t.d-mv<s[0]){t.d=s[0];t.w=s[1];t.jd=s[1];t.si++;t.job=s[2]||null;}if(t.d>=t.P.L){t.d-=t.P.L;t.si=0;t.mode=t.mode==='drop'?'pick':'drop';}}
+const p=at(t.P,t.d);t.x=p[0];t.z=p[1];t.g.position.set(p[0],.2,p[1]);t.g.rotation.y=p[2];});
+rtg.forEach(r=>{if(!r.act){r.g.position.z+=(r.z0+(r.z1-r.z0)*(.5+.5*Math.sin(tt*.12+r.ph))-r.g.position.z)*.03;r.tro.position.x*=.95;r.spr.position.y+=(-4-r.spr.position.y)*.05;r.cb.scale.y=Math.max(.1,-r.spr.position.y);r.cb.position.y=r.spr.position.y/2;r.car.visible=false;}});
+if(!RSJ.act){RSJ.tip(135,6,-431);rsCar.visible=false;}
+cranes.forEach(c=>{const u=(tt*.07+c.ph)%1,v=wpv(CW,u);c.tro.position.x=v[0];c.spr.position.y=v[1];c.cb.scale.y=-v[1];c.cb.position.y=v[1]/2;c.ct.visible=u>.42&&u<.92;});
+arms.forEach(a=>{let o=!a.use&&false;if(a.use)trucks.forEach(t=>{const dx=t.x-a.x,dz=t.z-a.z,al=dx*a.hx+dz*a.hz,la=Math.abs(-dx*a.hz+dz*a.hx);if(t.g.visible&&la<3&&Math.abs(al)<14&&t.w<(a.out?.8:1))o=true;});a.g.rotation.x+=((o?-1.45:0)-a.g.rotation.x)*.2;});
+hudT+=dt;if(hudT>.5){hudT=0;let g=0,y=0,m=0;trucks.forEach(t=>{if(!t.g.visible)return;if(t.job)y++;else if(t.w>0)g++;else m++;});$('hud').textContent='Xe đang làm thủ tục tại cổng: '+g+' · đang hạ/nâng container: '+y+' · đang chạy: '+m;}}
 let last=performance.now();
 (function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
 for(const k in cur)cur[k]+=(goal[k]-cur[k])*.1;
 cam.position.set(cur.x+cur.r*Math.sin(cur.ph)*Math.sin(cur.th),cur.r*Math.cos(cur.ph),cur.z+cur.r*Math.sin(cur.ph)*Math.cos(cur.th));cam.lookAt(cur.x,0,cur.z);
-if(!paused){tt+=dt;cranes.forEach(c=>{const s=Math.sin(tt*.5+c.ph);c.tr.position.x=15+13*s;c.sp.position.y=-3.5*Math.cos(tt*.5+c.ph)*Math.cos(tt*.5+c.ph)+3;});
-step(dt);}
+$('cmpi').style.transform='rotate('+cur.th+'rad)';
+if(!paused){tt+=dt;step(dt);}
 R.render(scene,cam);})(last);
 })();
 </script></body></html>
